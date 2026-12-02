@@ -17,8 +17,6 @@ def scheduled_job():
 
 
 def start_scheduler():
-    if scheduler.running:
-        return
     scheduler.add_job(
         scheduled_job,
         "interval",

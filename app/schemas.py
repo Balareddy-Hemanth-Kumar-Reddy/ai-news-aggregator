@@ -25,3 +25,10 @@ class FetchResponse(BaseModel):
     fetched: int
     summarized: int
     skipped_duplicates: int
+
+
+class ManualArticleCreate(BaseModel):
+    title: str
+    content: str
+    url: str
+    source: str | None = "Manual"

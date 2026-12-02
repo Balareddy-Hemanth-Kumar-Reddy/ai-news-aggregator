@@ -2,14 +2,7 @@ from openai import OpenAI
 
 from app.config import settings
 
-_client: OpenAI | None = None
-
-
-def _get_client() -> OpenAI:
-    global _client
-    if _client is None:
-        _client = OpenAI(api_key=settings.OPENAI_API_KEY)
-    return _client
+_client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
 SYSTEM_PROMPT = (
     "You summarize news articles in 2-3 concise, neutral sentences. "
@@ -26,11 +19,8 @@ def summarize(title: str, raw_content: str) -> str:
     if not raw_content.strip():
         return "No content available to summarize."
 
-    if not settings.OPENAI_API_KEY:
-        return raw_content[:300].strip() + "..."
-
     try:
-        response = _get_client().chat.completions.create(
+        response = _client.chat.completions.create(
             model=settings.OPENAI_MODEL,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},

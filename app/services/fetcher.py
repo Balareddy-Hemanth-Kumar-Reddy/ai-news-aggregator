@@ -1,12 +1,11 @@
 from datetime import datetime, timezone
 
 import feedparser
-from feedparser.util import FeedParserDict
 
 from app.config import settings
 
 
-def _parse_date(entry: FeedParserDict) -> datetime | None:
+def _parse_date(entry) -> datetime | None:
     if getattr(entry, "published_parsed", None):
         return datetime(*entry.published_parsed[:6], tzinfo=timezone.utc)
     return None

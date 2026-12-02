@@ -1,27 +1,23 @@
-from contextlib import asynccontextmanager
-
 from fastapi import FastAPI
 
 from app.database import Base, engine
 from app.routers import articles
 from app.services.scheduler import start_scheduler
 
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    start_scheduler()
-    yield
-
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="AI News Aggregator",
     description="Fetches news via RSS, summarizes with OpenAI, stores in PostgreSQL.",
     version="1.0.0",
-    lifespan=lifespan,
 )
 
 app.include_router(articles.router)
+
+
+@app.on_event("startup")
+def on_startup():
+    start_scheduler()
 
 
 @app.get("/")
